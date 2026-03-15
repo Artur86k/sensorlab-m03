@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_dark">
+
+    <!-- Camera preview + overlay -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1.5"
+        android:background="#000000">
+
+        <androidx.camera.view.PreviewView
+            android:id="@+id/previewView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <com.sensorlab.m03.EyeOverlayView
+            android:id="@+id/overlayView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="8dp"
+            android:text=""
+            android:textColor="#FFFF88"
+            android:textSize="14sp"
+            android:background="#88000000"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="4dp" />
+    </FrameLayout>
+
+    <!-- Gaze point mini-screen -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="8dp"
+        android:paddingTop="4dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Gaze Point:"
+            android:textColor="@color/text_label"
+            android:textSize="11sp"
+            android:layout_marginEnd="4dp" />
+
+        <com.sensorlab.m03.GazePointView
+            android:id="@+id/gazePointView"
+            android:layout_width="160dp"
+            android:layout_height="120dp"
+            android:background="#1A1A2E" />
+
+        <!-- Sparkline to the right -->
+        <com.sensorlab.m03.SparklineView
+            android:id="@+id/sparklineView"
+            android:layout_width="0dp"
+            android:layout_height="120dp"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp" />
+    </LinearLayout>
+
+    <!-- Gaze values: left and right -->
+    <TextView
+        android:id="@+id/tvLeftGaze"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="8dp"
+        android:paddingTop="4dp"
+        android:text="Left:  gH=—  gV=—  EAR=—"
+        android:textColor="@color/text_value"
+        android:textSize="12sp"
+        android:fontFamily="monospace" />
+
+    <TextView
+        android:id="@+id/tvRightGaze"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="8dp"
+        android:paddingTop="2dp"
+        android:text="Right: gH=—  gV=—  EAR=—"
+        android:textColor="@color/text_value"
+        android:textSize="12sp"
+        android:fontFamily="monospace" />
+
+    <!-- Blink / Confidence / FPS -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp"
+        android:paddingTop="2dp">
+
+        <TextView
+            android:id="@+id/tvBlinkConf"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Blink: —   Confidence: —"
+            android:textColor="@color/text_dim"
+            android:textSize="12sp"
+            android:fontFamily="monospace" />
+
+        <TextView
+            android:id="@+id/tvFps"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="FPS: —"
+            android:textColor="@color/text_value"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- Scale factor seekbar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="8dp"
+        android:paddingTop="4dp">
+
+        <TextView
+            android:id="@+id/tvScaleFactor"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Scale factor: 0.80"
+            android:textColor="@color/text_label"
+            android:textSize="12sp"
+            android:minWidth="130dp" />
+
+        <SeekBar
+            android:id="@+id/seekScaleFactor"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp" />
+    </LinearLayout>
+
+    <!-- Action buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="8dp">
+
+        <Button
+            android:id="@+id/btnRecord"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="6dp"
+            android:text="▶ Record"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnFreeze"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="6dp"
+            android:text="Freeze"
+            android:textSize="13sp" />
+
+        <ToggleButton
+            android:id="@+id/btnHeatmap"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textOn="Heat ✓"
+            android:textOff="Heatmap"
+            android:checked="false"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+</LinearLayout>
